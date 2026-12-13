@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Digital Visiting Card Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <!-- Generator -->
+    <section id="generatorSection" class="generator">
+      <div class="heading">
+        <h1>Digital Visiting Card</h1>
+        <p>Create your own QR-powered digital visiting card.</p>
+      </div>
+
+      <form id="cardForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full Name *</label>
+            <input id="name" type="text" placeholder="Your name" required>
+          </div>
+
+          <div class="field">
+            <label for="designation">Designation</label>
+            <input id="designation" type="text" placeholder="Business Owner">
+          </div>
+
+          <div class="field full">
+            <label for="company">Company / Business Name</label>
+            <input id="company" type="text" placeholder="Your company">
+          </div>
+
+          <div class="field full">
+            <label for="bio">About You</label>
+            <textarea id="bio" rows="3" placeholder="Write a short introduction"></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="photo">Upload Profile Photo</label>
+            <input id="photo" type="file" accept="image/*">
+            <img id="photoPreview" class="photo-preview" alt="Profile preview">
+            <small>Image is compressed before adding it to the QR profile.</small>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" placeholder="+91 9876543210">
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp Number</label>
+            <input id="whatsapp" type="tel" placeholder="919876543210">
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="website">Website</label>
+            <input id="website" type="text" placeholder="https://example.com">
+          </div>
+
+          <div class="field full">
+            <label for="address">Address</label>
+            <textarea id="address" rows="2" placeholder="Your business address"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="instagram">Instagram URL</label>
+            <input id="instagram" type="text" placeholder="https://instagram.com/username">
+          </div>
+
+          <div class="field">
+            <label for="linkedin">LinkedIn URL</label>
+            <input id="linkedin" type="text" placeholder="https://linkedin.com/in/username">
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Generate My QR Code</button>
+      </form>
+
+      <div id="qrResult" class="qr-result hidden">
+        <h2>Your QR Code</h2>
+        <p>Scan this QR code to open your digital visiting card.</p>
+        <div id="qrcode"></div>
+        <button id="downloadQR" class="primary-btn" type="button">Download QR Code</button>
+        <button id="editCard" class="secondary-btn" type="button">Edit Details</button>
+        <p id="qrWarning" class="warning"></p>
+      </div>
+    </section>
+
+    <!-- Digital Card -->
+    <section id="profileSection" class="profile-section hidden">
+      <div class="profile-card">
+        <div class="profile-cover"></div>
+
+        <img id="pPhoto" class="profile-photo" alt="Profile photo">
+
+        <div class="profile-info">
+          <h1 id="pName"></h1>
+          <p id="pDesignation" class="designation"></p>
+          <p id="pCompany" class="company"></p>
+          <p id="pBio" class="bio"></p>
+        </div>
+
+        <div id="profileActions" class="profile-actions"></div>
+
+        <div class="contact-details">
+          <div id="pPhone" class="detail-row"></div>
+          <div id="pEmail" class="detail-row"></div>
+          <div id="pAddress" class="detail-row"></div>
+        </div>
+
+        <div id="socialLinks" class="social-links"></div>
+
+        <button id="saveContact" class="primary-btn" type="button">
+          Save Contact
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
